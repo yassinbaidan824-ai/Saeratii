@@ -22,9 +22,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+            - name: Accept Android licenses
+        run: yes | sdkmanager --licenses
 
+      - name: Install Android SDK
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
       - name: Extract project
         run: unzip SaeratiAndroid-Complete.zip -d project
 
